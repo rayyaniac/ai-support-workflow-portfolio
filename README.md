@@ -108,10 +108,18 @@ flowchart LR
   N0["My Salesforce metrics"] --> N1["Scheduled summary"] --> N2["Month and financial YTD"] --> N3["My review"]
 ```
 
-![Fictional individual performance dashboard. Monthly and financial year-to-date results respectively are 74% and 72.8% FCR, 120 and 920 closed cases, 98.5% and 98.9% QMS, 9 and 63 cases closed without an article attached, and 9.6 and 9.5 out of 10 CSAT.](assets/individual-report.svg)
+### Dashboard demonstration
+
+[View the full-size preview](assets/Dashboard-Preview.png) · [Open the HTML file on GitHub](Individual-Support-Performance.html)
+
+To explore the responsive layout, download the HTML file and open it in a browser. This standalone report uses fictional data for one analyst from April through June 2026. It has no live Salesforce connection.
+
+[![Individual dashboard showing case productivity, article coverage, first contact resolution, quality monitoring, customer surveys and four exceptions for review.](assets/Dashboard-Preview.png)](assets/Dashboard-Preview.png)
 
 ### How I would interpret this example
 
-My monthly first contact resolution (FCR) is **1.2 percentage points above** my year-to-date rate. Of 120 closed cases, nine had no article attached. I would check those nine cases to see whether a relevant article existed and whether attaching it would have helped the customer.
+- **Resolution trends** — Of 260 closed cases, 26 were child cases. The analyst resolved 177 of the 234 eligible cases on first contact (75.6%). June’s rate rose 1.1 percentage points from May.
+- **Quality and customer feedback** — The average quality score was 99.7 out of 100 across 18 scorecards. Customers returned 20 surveys with an average rating of 9.4 out of 10.
+- **Four items to review** — I would check whether a relevant article existed for each of the three cases closed without one. I would also review the feedback on the one scorecard below 100.
 
-The scheduled task gathers the figures. I use the results to decide what deserves a closer look.
+The scheduled task consolidates the figures. I decide which cases need follow-up.
