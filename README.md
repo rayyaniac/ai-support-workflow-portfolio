@@ -2,7 +2,7 @@
 
 I built these workflows around four questions that come up in application support. What caused the issue? What should go in the record? What should I ask the caller next? How am I doing over time?
 
-[L1 Support Sidekick](#l1-support-sidekick) · [Case Documentation](#case-documentation) · [Live Call Assist](#live-call-assist) · [Individual Support Performance Analytics](#individual-support-performance-analytics)
+[Support Sidekick](#support-sidekick) · [Case Documentation](#case-documentation) · [Live Call Assist](#live-call-assist) · [Individual Support Performance Analytics](#individual-support-performance-analytics)
 
 ## Results from my own support work
 
@@ -19,7 +19,7 @@ I built these workflows around four questions that come up in application suppor
 
 > **About the examples** · All case details, AI responses and dashboard figures below are fictional. I keep the original prompts, configurations, customer records and internal documentation private.
 
-## L1 Support Sidekick
+## Support Sidekick
 
 **Claude Skill for investigation and follow-up**
 
