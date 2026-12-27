@@ -1,8 +1,10 @@
 ![AI-Powered Support & Workflow Automation Suite by Mohammed Rayyan T — Claude AI, Salesforce and EHR support](assets/header.svg)
 
-I built these workflows around four questions that come up in application support. What caused the issue? What should go in the record? What should I ask the caller next? How am I doing over time?
+I built **two Claude Skills covering four support workflows**. Support Sidekick handles live troubleshooting, in-depth research and follow-up preparation. Case Documentation turns a pasted call transcript into structured notes for review.
 
-[Support Sidekick](#support-sidekick) · [Case Documentation](#case-documentation) · [Live Call Assist](#live-call-assist) · [Individual Support Performance Analytics](#individual-support-performance-analytics)
+[Read the two-page demonstration guide (PDF)](Support-Sidekick-Demonstration-Guide.pdf)
+
+[Support Sidekick](#support-sidekick) · [Case Documentation](#case-documentation) · [Separate analytics report](#individual-support-performance-analytics)
 
 ## Results from my own support work
 
@@ -21,78 +23,75 @@ I built these workflows around four questions that come up in application suppor
 
 ## Support Sidekick
 
-**Claude Skill for investigation and follow-up**
-
-When an issue affects one location, the most useful first step is to narrow the scope. I designed Sidekick to separate what the customer observed from what I still need to verify.
+I choose one of three workflows based on what the caller needs. Each gives me a draft or a suggested next step. I verify the evidence and decide what to communicate.
 
 ```mermaid
-flowchart LR
-  N0["Issue summary"] --> N1["AI research brief"] --> N2["I verify findings"] --> N3["Follow-up draft"]
+flowchart TD
+ A[Support Sidekick] --> B[Live Call Quick Fix]
+ A --> C[Case Deep Dive]
+ A --> D[Follow-up Assistance]
+ B --> E[Immediate check]
+ C --> F[Evidence and open questions]
+ D --> G[Draft customer message]
 ```
 
-### Example investigation
+### 1. Live Call Quick Fix
 
-A scheduler can see open appointments at one location but none at another after a calendar change.
+A caller says three tasks disappeared from a shared board. Other users can still see them. I want a quick check that leaves the underlying records untouched.
 
-| Evidence | What I would do next |
+> **Suggested question** — “Can you switch from My Tasks to All Tasks and tell me whether the three tasks reappear?”
+
+The caller confirms they can see all three. That answers the immediate question, but the caller still wants to know why the board opened in the narrower view.
+
+### 2. Case Deep Dive
+
+I use this workflow to distinguish a confirmed observation from a possible explanation. When evidence conflicts, I flag the disagreement and identify what would resolve it.
+
+| Finding | Assessment |
 | --- | --- |
-| Only one location appears affected | Compare the same date and service at both locations. |
-| A calendar change preceded the issue | Check whether the active availability rule changed. The timing alone does not establish the cause. |
-| Clearing a saved filter reveals the missing slots | Reapply the filter to reproduce the issue and ask the scheduler to confirm the result. |
+| All three tasks appear in All Tasks | The tasks are still visible in the wider view. |
+| The board opened in My Tasks | A saved preference could explain this. The cause remains unconfirmed. |
+| The caller has yet to reopen the board | Ask which view appears on reopening before recommending a permanent change. |
 
-**Sample follow-up after verification**
+### 3. Follow-up Assistance
 
-> We found that a saved filter was hiding open slots at the second location. Clearing it restored them in our test. Can you confirm that the expected appointments now appear on your calendar?
+I check the latest customer response before reviewing the draft. If the caller has already answered the question, I investigate that update instead of repeating the request.
 
-I check the evidence and approve the wording before sending a reply.
+> **Sample draft** — Thanks for checking the board with me. When you reopen it, do all three tasks still appear? If the list changes again, please tell me which view is selected so we can narrow down the cause.
 
 ## Case Documentation
 
-**Claude Skill for structured case notes**
+**Workflow 4 · Separate Claude Skill**
 
-I built this skill to help the next analyst see what happened and what still needs attention. A key review step is checking that the draft leaves unresolved cases open.
-
-```mermaid
-flowchart LR
-  N0["Interaction notes"] --> N1["AI drafts case record"] --> N2["I check accuracy"] --> N3["Reviewed notes"]
-```
-
-**Example input**
-
-> The date filter changed but the report stayed the same. I reproduced it, checked the date range and refreshed the view. The caller will check the figures after lunch.
-
-**Sample documentation draft**
-
-| Field | Case note |
-| --- | --- |
-| Issue | Report continued to show previous results after a date change. |
-| Actions taken | Reproduced the issue, checked the selected range and refreshed the view. |
-| Status | Awaiting customer verification. |
-| Next step | Confirm whether the refreshed figures match the selected dates before closing. |
-
-## Live Call Assist
-
-**AI guidance during a customer conversation**
-
-I use this workflow when I need one focused question quickly. I choose which suggestion fits the conversation and decide when to move to a deeper investigation.
+I paste the call transcript into Case Documentation. The skill drafts a record of the issue, troubleshooting and resolution steps. I check the draft against the transcript before saving it.
 
 ```mermaid
 flowchart LR
-  N0["Caller describes issue"] --> N1["AI suggests a question"] --> N2["I check with caller"] --> N3["Choose next step"]
+ A[Paste transcript] --> B[Draft call notes] --> C[Check against transcript] --> D[Reviewed record]
 ```
 
-**Caller** — “The task I was working on yesterday has disappeared.”
+### Fictional call transcript
 
-**Suggested question** — “Can you see it in All Tasks if you switch from My Tasks?”
+> **Caller** — I lost three tasks in My Tasks.  
+> **Analyst** — Can you switch to All Tasks?  
+> **Caller** — They are back.  
+> **Analyst** — Please reopen the board and check again.  
+> **Caller** — I will try that after my meeting.
 
-| Caller’s answer | My next step |
+### Draft call notes
+
+| Field | Summary |
 | --- | --- |
-| “Yes, it’s there.” | Check the current assignee and saved view before suggesting any change. |
-| “No, it’s missing there too.” | Confirm the workspace and task status, then investigate further without assuming deletion. |
+| Issue | Three tasks were missing from the current board view. |
+| Troubleshooting | Switched from My Tasks to All Tasks and checked visibility. |
+| Resolution steps | Use All Tasks to see all three tasks. The caller confirmed they reappeared. |
+| Pending verification | Confirm whether the same view persists after reopening the board. |
+
+---
 
 ## Individual Support Performance Analytics
 
-**Scheduled Salesforce reporting for one user**
+**Separate scheduled Salesforce report for one user**
 
 I built a scheduled report to compare my monthly performance with my financial year to date. Each user sees their own figures. The report excludes team totals and colleague rankings.
 
