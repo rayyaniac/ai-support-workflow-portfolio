@@ -2,7 +2,7 @@
 
 I built **two Claude Skills covering four support workflows**. Support Sidekick handles live troubleshooting, in-depth research and follow-up preparation. Case Documentation turns a pasted call transcript into structured notes for review.
 
-[Read the two-page demonstration guide (PDF)](Support-Sidekick-Demonstration-Guide.pdf)
+[Read the eight-page guide · The missing appointment (PDF)](Support-Sidekick-Demonstration-Guide.pdf)
 
 [Support Sidekick](#support-sidekick) · [Case Documentation](#case-documentation) · [Separate analytics report](#individual-support-performance-analytics)
 
@@ -37,27 +37,34 @@ flowchart TD
 
 ### 1. Live Call Quick Fix
 
-A caller says three tasks disappeared from a shared board. Other users can still see them. I want a quick check that leaves the underlying records untouched.
+A receptionist using the fictional CareDesk EHR cannot find tomorrow’s appointment and worries that someone deleted it. The date is correct, but the calendar shows only one provider.
 
-> **Suggested question** — “Can you switch from My Tasks to All Tasks and tell me whether the three tasks reappear?”
+> **Suggested question** — “Could you open the Provider filter, choose All Providers and check the same time slot again?”
 
-The caller confirms they can see all three. That answers the immediate question, but the caller still wants to know why the board opened in the narrower view.
+The receptionist sees the booking again. The filter changes what appears on screen without changing the booking. The receptionist then asks why the same thing happens every morning.
 
 ### 2. Case Deep Dive
 
-I use this workflow to distinguish a confirmed observation from a possible explanation. When evidence conflicts, I flag the disagreement and identify what would resolve it.
+I compare the call history, help articles, similar cases and available incident reports. The key question is whether the saved default differs from the filter selected during the call.
 
-| Finding | Assessment |
+| Evidence | How I use it |
 | --- | --- |
-| All three tasks appear in All Tasks | The tasks are still visible in the wider view. |
-| The board opened in My Tasks | A saved preference could explain this. The cause remains unconfirmed. |
-| The caller has yet to reopen the board | Ask which view appears on reopening before recommending a permanent change. |
+| All Providers restored visibility | The appointment is still available. I avoid suggesting a duplicate booking. |
+| An earlier case points to a saved preference | I ask the receptionist to check the current setting before changing it. |
+| An older tip and the current product guide disagree about what persists | I verify the applicable version and test the result after a fresh sign-in. |
+| Available reports show no cluster, but one discussion source is unavailable | I mark that source as unchecked. Similar reports across locations would prompt an incident review. |
+
+**Proposed fix** · The receptionist prefers email. I check the instructions against the product version before sending this draft.
+
+> Open Settings → User Preferences → Calendar Preferences. If Default Provider View shows one provider, choose All Providers and save. Sign out and back in. Does the calendar now open with All Providers selected? If that was already the default, leave it unchanged and tell me what appears.
 
 ### 3. Follow-up Assistance
 
-I check the latest customer response before reviewing the draft. If the caller has already answered the question, I investigate that update instead of repeating the request.
+I check for a reply by email, phone or chat. No response has arrived, so I review the first reminder and its timing.
 
-> **Sample draft** — Thanks for checking the board with me. When you reopen it, do all three tasks still appear? If the list changes again, please tell me which view is selected so we can narrow down the cause.
+> **Draft reminder** — Were you able to sign back in and see the appointment without changing the filter? If the view changed again, please tell me which provider setting appeared. There’s no need to include patient details.
+
+If a reply arrives before I send the reminder, I review it first. A partial answer calls for a narrower question. A new symptom sends the case back to investigation. In this example, the receptionist calls back after the reminder.
 
 ## Case Documentation
 
@@ -70,22 +77,23 @@ flowchart LR
  A[Paste transcript] --> B[Draft call notes] --> C[Check against transcript] --> D[Reviewed record]
 ```
 
-### Fictional call transcript
+### Fictional confirmation call
 
-> **Caller** — I lost three tasks in My Tasks.  
-> **Analyst** — Can you switch to All Tasks?  
-> **Caller** — They are back.  
-> **Analyst** — Please reopen the board and check again.  
-> **Caller** — I will try that after my meeting.
+> **Receptionist** — Switching to All Providers brought the appointment back, but I had to do that every morning.  
+> **Analyst** — What did you find in Calendar Preferences?  
+> **Receptionist** — Default Provider View was set to one provider. I changed it to All Providers and saved it.  
+> **Analyst** — What happened when you signed back in?  
+> **Receptionist** — It opened with All Providers selected. I can see the appointment without changing anything. That fixes it.
 
 ### Draft call notes
 
 | Field | Summary |
 | --- | --- |
-| Issue | Three tasks were missing from the current board view. |
-| Troubleshooting | Switched from My Tasks to All Tasks and checked visibility. |
-| Resolution steps | Use All Tasks to see all three tasks. The caller confirmed they reappeared. |
-| Pending verification | Confirm whether the same view persists after reopening the board. |
+| Issue | The receptionist had to change the provider filter each morning to see the appointment. |
+| Troubleshooting | All Providers restored visibility. The saved default showed one provider. |
+| Resolution steps | Changed Default Provider View to All Providers, saved, signed out and signed back in. |
+| Verification | The calendar reopened with All Providers selected and the booking visible. |
+| Outcome | Customer confirmed resolution. The analyst reviews the note before recording final status. |
 
 ---
 
