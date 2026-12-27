@@ -1,143 +1,110 @@
-# AI-Powered Support & Workflow Automation Suite
+![AI-Powered Support & Workflow Automation Suite by Mohammed Rayyan T — Claude AI, Salesforce and EHR support](assets/header.svg)
 
-**Mohammed Rayyan T** · Healthcare IT and product support
+I built these workflows around four questions that come up in application support. What caused the issue? What should go in the record? What should I ask the caller next? How am I doing over time?
 
-I use AI to help investigate issues, guide live conversations and draft case notes. A separate scheduled report helps me review my own support performance.
+[L1 Support Sidekick](#l1-support-sidekick) · [Case Documentation](#case-documentation) · [Live Call Assist](#live-call-assist) · [Individual Support Performance Analytics](#individual-support-performance-analytics)
 
-| Case study | What it helps me do |
-| --- | --- |
-| [L1 Support Sidekick](#l1-support-sidekick) | Investigate a complex issue and prepare a follow-up |
-| [Case Documentation](#case-documentation) | Turn interaction notes into a case record for review |
-| [Live Call Assist](#live-call-assist) | Choose the next question during a customer call |
-| [Individual Support Performance Analytics](#individual-support-performance-analytics) | Compare my monthly and financial year-to-date Salesforce metrics |
+## Results from my own support work
 
-All examples are fictional. This portfolio contains documentation only. The tools, prompts, live data and configurations remain private.
+**10 teammates adopted my AI-assisted workflows.** The timings below are my own estimates for each task. They measure the work described in each row, excluding the rest of the call or case lifecycle.
 
----
+![Before and after task times in minutes. The table below gives the full ranges.](assets/timing.svg)
+
+| Task | Before | With AI assistance |
+| --- | ---: | ---: |
+| Deep case research | 30 min | 3–4 min |
+| Case documentation | 3–4 min | Within 1 min |
+| Live troubleshooting assistance | 3 min | Within 1 min |
+| Follow-up preparation | 4 min | Within 1 min |
+
+> **About the examples** · All case details, AI responses and dashboard figures below are fictional. I keep the original prompts, configurations, customer records and internal documentation private.
 
 ## L1 Support Sidekick
 
-Claude Skill · AI-assisted technical investigation
+**Claude Skill for investigation and follow-up**
 
-### Business problem
+When an issue affects one location, the most useful first step is to narrow the scope. I designed Sidekick to separate what the customer observed from what I still need to verify.
 
-A support professional may need to investigate complex software issues, organize findings, identify potential resolutions and draft customer follow-ups. Switching between references and maintaining coherent notes can slow down this process.
+```mermaid
+flowchart LR
+  N0["Issue summary"] --> N1["AI research brief"] --> N2["I verify findings"] --> N3["Follow-up draft"]
+```
 
-### Approach
+### Example investigation
 
-L1 Support Sidekick supports deeper research and organizes findings for the support professional. It helps distinguish observed symptoms, potential causes, verification steps, resolution options and appropriate follow-up. The analyst remains responsible for validating information and choosing the next action.
+A scheduler can see open appointments at one location but none at another after a calendar change.
 
-**Conceptual flow:** Issue context → Research assistance → Structured findings → Resolution options → Human validation → Follow-up preparation.
-
-### Synthetic demonstration
-
-**Fictional scenario:** A user reports that a scheduling application shows an appointment as unavailable after a change. The issue affects only one location.
-
-| Stage | Example output |
+| Evidence | What I would do next |
 | --- | --- |
-| Findings | The reported scope is one location. A wider service issue is not established. |
-| Hypotheses | Location-specific availability rule; incorrect filter; stale displayed data |
-| Verification | Compare affected and unaffected locations; confirm configured availability and reproduce the behavior with approved test data |
-| Resolution | Select an action only after the cause is confirmed; escalate if reproduction or configuration evidence remains inconclusive |
-| Follow-up | Acknowledge the issue, summarize validated findings and communicate the next agreed action |
+| Only one location appears affected | Compare the same date and service at both locations. |
+| A calendar change preceded the issue | Check whether the active availability rule changed. The timing alone does not establish the cause. |
+| Clearing a saved filter reveals the missing slots | Reapply the filter to reproduce the issue and ask the scheduler to confirm the result. |
 
-This example is fabricated; it is not a real customer case, internal troubleshooting procedure or claim of a confirmed fix.
+**Sample follow-up after verification**
 
-### Value and limitations
+> We found that a saved filter was hiding open slots at the second location. Clearing it restored them in our test. Can you confirm that the expected appointments now appear on your calendar?
 
-The workflow helps analysts organize research and follow-ups. Analysts check each proposed resolution against authorized references and the evidence in the case. No customer communications are represented as automatically sent.
-
----
+I check the evidence and approve the wording before sending a reply.
 
 ## Case Documentation
 
-Claude Skill · AI-assisted documentation automation
+**Claude Skill for structured case notes**
 
-### Business problem
+I built this skill to help the next analyst see what happened and what still needs attention. A key review step is checking that the draft leaves unresolved cases open.
 
-Technical support professionals need to document interactions accurately while avoiding unnecessary administrative effort. Inconsistent notes can make handoffs and later investigations difficult.
+```mermaid
+flowchart LR
+  N0["Interaction notes"] --> N1["AI drafts case record"] --> N2["I check accuracy"] --> N3["Reviewed notes"]
+```
 
-### Approach
+**Example input**
 
-The skill assists with transforming interaction details into a structured documentation draft. It organizes the issue, observations, troubleshooting actions, resolution or current status, and next steps for analyst review.
+> The date filter changed but the report stayed the same. I reproduced it, checked the date range and refreshed the view. The caller will check the figures after lunch.
 
-**Conceptual flow:** Interaction notes → AI-assisted summarization and structuring → Analyst accuracy check → Approved case documentation.
+**Sample documentation draft**
 
-### Synthetic demonstration
-
-**Fictional input:** A test user reported that a generic application report did not refresh after changing the date filter. The analyst reproduced the behavior, confirmed the selected filter, refreshed the report view and asked the user to verify the result. Verification is pending.
-
-**Illustrative documentation output**
-
-| Field | Example |
+| Field | Case note |
 | --- | --- |
-| Issue | Report not refreshing after date-filter change |
-| Findings | Report view did not initially reflect the selected date range |
-| Actions | Reproduced behavior; confirmed filter; refreshed view |
-| Result | User validation pending; resolution not yet confirmed |
-| Next step | Confirm expected report results with the user before closure |
-
-No customer, patient, employer or real case data is present.
-
-### Value and limitations
-
-The workflow aims to reduce repetitive documentation and improve consistency. It must not invent performed actions, claim unverified resolution or omit relevant uncertainty. The professional reviews the draft before recording it. No direct Salesforce case write or automated closure is claimed.
-
----
+| Issue | Report continued to show previous results after a date change. |
+| Actions taken | Reproduced the issue, checked the selected range and refreshed the view. |
+| Status | Awaiting customer verification. |
+| Next step | Confirm whether the refreshed figures match the selected dates before closing. |
 
 ## Live Call Assist
 
-Real-time AI assistance · Human-led support workflow
+**AI guidance during a customer conversation**
 
-### Business problem
+I use this workflow when I need one focused question quickly. I choose which suggestion fits the conversation and decide when to move to a deeper investigation.
 
-During a customer call, the support professional needs concise guidance quickly while maintaining a productive conversation. A deep investigation is not always appropriate in the moment.
+```mermaid
+flowchart LR
+  N0["Caller describes issue"] --> N1["AI suggests a question"] --> N2["I check with caller"] --> N3["Choose next step"]
+```
 
-### Approach
+**Caller** — “The task I was working on yesterday has disappeared.”
 
-Live Call Assist provides rapid, focused troubleshooting guidance during an active interaction. It is intended to complement L1 Support Sidekick, which supports deeper research when necessary.
+**Suggested question** — “Can you see it in All Tasks if you switch from My Tasks?”
 
-**Conceptual flow:** Live issue context → Concise AI guidance → Analyst evaluates and communicates → Resolve, investigate further or escalate.
-
-### Synthetic demonstration
-
-**Fictional scenario:** A user cannot locate a previously visible task in a generic application.
-
-| Immediate guidance | Purpose |
+| Caller’s answer | My next step |
 | --- | --- |
-| Clarify whether the task is missing for one user or multiple users | Establish scope |
-| Verify the currently selected view and filters | Identify simple visibility differences |
-| Compare expected behavior using an authorized test context | Avoid unsupported assumptions |
-| Summarize findings and arrange deeper investigation if unresolved | Maintain clear customer communication |
-
-The example is illustrative and not an internal knowledge article or product-specific instruction.
-
-### Value and limitations
-
-The goal is timely, relevant assistance with fewer interruptions for research. The tool generates suggestions, not an authoritative diagnosis. The human analyst decides what to try, what to disclose, and whether to escalate. No claim is made that the tool listens to or transcribes calls, operates autonomously, or communicates directly with customers.
-
----
+| “Yes, it’s there.” | Check the current assignee and saved view before suggesting any change. |
+| “No, it’s missing there too.” | Confirm the workspace and task status, then investigate further without assuming deletion. |
 
 ## Individual Support Performance Analytics
 
-Scheduled Salesforce reporting · Individual performance review
+**Scheduled Salesforce reporting for one user**
 
-I built a scheduled report to answer a question about my own work. How does my performance this month compare with my financial year to date? Each report covers only the individual user's own Salesforce metrics. It excludes team totals, rankings and comparisons with colleagues.
+I built a scheduled report to compare my monthly performance with my financial year to date. Each user sees their own figures. The report excludes team totals and colleague rankings.
 
-### Sample report for one support professional
+```mermaid
+flowchart LR
+  N0["My Salesforce metrics"] --> N1["Scheduled summary"] --> N2["Month and financial YTD"] --> N3["My review"]
+```
 
-| Metric | Month | Financial year to date |
-| --- | ---: | ---: |
-| First Contact Resolution (FCR) | 74.0% | 72.8% |
-| Total cases closed | 120 | 920 |
-| QMS | 98.5% | 98.9% |
-| Cases closed without an article attached | 9 | 63 |
-| Customer Satisfaction (CSAT) | 9.6/10 | 9.5/10 |
+![Fictional individual performance dashboard. Monthly and financial year-to-date results respectively are 74% and 72.8% FCR, 120 and 920 closed cases, 98.5% and 98.9% QMS, 9 and 63 cases closed without an article attached, and 9.6 and 9.5 out of 10 CSAT.](assets/individual-report.svg)
 
-All figures are fictional. Both columns describe the same person.
+### How I would interpret this example
 
-### How I would use the report
+My monthly first contact resolution (FCR) is **1.2 percentage points above** my year-to-date rate. Of 120 closed cases, nine had no article attached. I would check those nine cases to see whether a relevant article existed and whether attaching it would have helped the customer.
 
-In this example, my monthly FCR is 1.2 percentage points above my year-to-date rate. I also closed nine cases without an article attached. I would review those cases to see whether a relevant article was available and whether attaching one was appropriate. The count alone cannot answer either question.
-
-The scheduled task consolidates the figures. I interpret the results and decide what to follow up on.
+The scheduled task gathers the figures. I use the results to decide what deserves a closer look.
